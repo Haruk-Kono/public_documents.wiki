@@ -45,10 +45,30 @@ C:\
 
 ```
 
-### 1. Grid Boxの設定とレセプターのPDBファイル作成（PyMOL，PyMOL AutoDock/Vina Plugin を使用）
-Shiftキーを押しながら
+### 1. Grid Boxの設定とレセプターのPDBファイル作成（PyMOL，PyMOL-AutoDock/Vina Plugin を使用）
+リガンドの結合範囲を指定するGrid Boxと呼ばれる箱を設定します．同時にレセプター分子（今回はリゾチーム）のPDBファイルも用意します．なお，今回用いるリゾチームのPDB IDは4HP0です．
+
+①**PyMOLの起動**
+windowsタスクバーの検索窓に```pymol```と入力し，```PyMOL+Tcl-Tk GUI (legacy)```を起動します（下図）．
+
+※本来は下図の上に出ているPyMOLが使いやすくていいのですが，AutoDockのプラグインがそちらだとうまく動かないため，本操作に限ってはlegacyの方を利用します．
+
+<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_legacy_forGridBox.PNG" width="450px">
 
 
+②こんな感じの画面が出てきます
+
+<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_legacy_view.PNG" width="500px">
+
+
+③**リゾチーム（PDB ID: 4HP0）の読み込み**
+上の方にある入力窓（下図参照）に，``` fetch 4HP0 ``` と入力-> ```Enter``` 
+legacyバージョンのPyMOLはIDのアルファベットを大文字にしないと認識してくれないのでそこは注意してください．
+
+<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_legacy_fetch.PNG" width="500px">
+
+
+④
 ### mopac2016のinputファイル（GalGN3D_fortest.mop）
 1行目の#はコメントなので実際は入力しない
 ``` python
