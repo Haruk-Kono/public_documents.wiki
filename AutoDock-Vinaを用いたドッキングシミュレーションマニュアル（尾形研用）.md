@@ -82,10 +82,15 @@ legacyバージョンのPyMOLはIDのアルファベットを大文字にしな�
 
 ***
 
-**④Grid Boxの作成**
+**④AutoDock Pluginを用いたGrid Boxの作成**
 
-```PyMOLの上側のウィンドウにある
+PyMOL上側のウィンドウにて，```Plugin```→```AutoDock/Vina```とクリックしていくとAutoDock/Vinaプラグインのウィンドウが出てきます．
+
 <img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_3.PNG" width="300px">
+
+プラグインのウィンドウ上部にある```Grid Settings```タブをクリックし，```Grid Definition```>```Parameters```の```Spacing```を**1**に設定します（**注: この時横にある矢印ボタンやスクロールバーを使って数値を変えようとするとエラーが出ます！今後変更していくほかのパラメータも含め，このプラグインで数値を変えるときは手入力でやってください**
+
+
 
 ### mopac2016のinputファイル（GalGN3D_fortest.mop）
 1行目の#はコメントなので実際は入力しない
