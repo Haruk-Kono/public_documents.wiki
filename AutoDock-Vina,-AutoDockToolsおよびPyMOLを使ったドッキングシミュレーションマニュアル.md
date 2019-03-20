@@ -1,10 +1,16 @@
+# はじめに
+本マニュアルはAutoDock Vinaというドッキングシミュレーションソフトを用いてタンパク質とリガンドのドッキングシミュレーションを行う方法について説明したものです．ちなみに，マニュアル本体は[https://github.com/Haruk-Kono/public_documents/wiki](https://github.com/Haruk-Kono/public_documents/wiki) にあります．もしかしたら更新するかもしれないので最新版はリンクを参照してもらえると幸いです．
+
 # AutoDock Vinaとは
 - ファイル形式（pdbqtファイル）の説明（pdbファイルの説明も？）
 
 ## 使用ソフト
-以下すべて尾形研のワークステーションに導入済ソフトウェアのため，インストール手順等は省略します．時間があったら，自分用の記録もかねて導入マニュアルを別途作成するかもしれないです
+以下すべて尾形研のワークステーションに導入済ソフトウェアのため，インストール手順等は省略します．時間があったら，自分用の記録もかねて導入マニュアルを別途作成するかもしれないです．その際はこのマニュアルと同じ[https://github.com/Haruk-Kono/public_documents/wiki](https://github.com/Haruk-Kono/public_documents/wiki) に，本マニュアルとは別ページ扱いで載せます．
 - AutoDock Vina
-- 
+- AutoDockTools
+- PyMOL
+- MOPAC 2016
+
 ## 必要なファイル等
 - レセプターのpdbqtファイル
 - リガンドのpdbqtファイル
