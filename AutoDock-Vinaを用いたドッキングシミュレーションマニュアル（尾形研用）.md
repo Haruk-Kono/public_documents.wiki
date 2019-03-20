@@ -82,7 +82,7 @@ legacyバージョンのPyMOLはIDのアルファベットを大文字にしな�
 
 ***
 
-**④AutoDock Pluginを用いたGrid Boxの作成**
+**④AutoDock Pluginを用いたGrid Boxの表示**
 
 PyMOL上側のウィンドウにて，```Plugin```→```AutoDock/Vina```とクリックしていくとAutoDock/Vinaプラグインのウィンドウが出てきます．
 
@@ -91,10 +91,14 @@ PyMOL上側のウィンドウにて，```Plugin```→```AutoDock/Vina```とク�
 プラグインのウィンドウ上部にある```Grid Settings```タブをクリックし，```Grid Definition```>```Parameters```の```Spacing```を**1**に設定します．
 （**注: この時横にある矢印ボタンやスクロールバーを使って数値を変えようとするとエラーが出ます！今後変更していくほかのパラメータも含め，このプラグインで数値を変えるときは手入力でやってください）**
 
-設定後，右にある```Show Box```をクリックすると，PyMOL ViewerにGrid Boxが表示されます（下図1-4参照）．
+設定後，右にある```Show Box```をクリックすると，PyMOL ViewerにGrid Boxが表示されます（下図1-4参照）箱が大きすぎてリゾチームがすっぽりと入っていることが見て取れます．実際は基質結合クレフトのあたりを覆うくらいの箱で十分なので，次の手順でGrid Boxの調整をしていきます．
 
 <img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_4.PNG" width="600px">
 
+
+***
+
+**⑤Grid Boxの調整**
 
 
 ### mopac2016のinputファイル（GalGN3D_fortest.mop）
