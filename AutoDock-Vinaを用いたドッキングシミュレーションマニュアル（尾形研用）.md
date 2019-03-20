@@ -68,9 +68,13 @@ legacyバージョンのPyMOLはIDのアルファベットを大文字にしな�
 <img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_legacy_fetch.PNG" width="500px">
 
 
-④
+④**水分子の除去**
+先ほどの操作でリゾチームの立体構造が下図のように表示されると思います．周りにある赤い点たちは水分子です．見た目にも邪魔なうえ，水分子があるとドッキングでエラーが起こるためにこれらを消去します．下図右の方にある，```4HP0```というパネルの隣にある```A```をクリックします（下図赤丸参照）
+
+<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_13.PNG" width="500px">
 ### mopac2016のinputファイル（GalGN3D_fortest.mop）
 1行目の#はコメントなので実際は入力しない
+
 ``` python
 CHARGE=0  AM1 XYZ EF PRECISE MMOK PDBOUT  #この1行目が大事．糖の場合はこの設定で大抵大丈夫なはず．
 Title
