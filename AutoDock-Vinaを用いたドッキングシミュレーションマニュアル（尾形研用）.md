@@ -69,9 +69,11 @@ legacyバージョンのPyMOLはIDのアルファベットを大文字にしな�
 
 
 ④**水分子の除去**
-先ほどの操作でリゾチームの立体構造が下図のように表示されると思います．周りにある赤い点たちは水分子です．見た目にも邪魔なうえ，水分子があるとドッキングでエラーが起こるためにこれらを消去します．下図右の方にある，```4HP0```というパネルの隣にある```A```をクリックします（下図赤丸参照）
+先ほどの操作でリゾチームの立体構造が下図のように表示されると思います．周りにある赤い点たちは水分子です．見た目にも邪魔なうえ，水分子があるとドッキングでエラーが起こるためにこれらを消去します．PyMOLウィンドウ内の右側，```4HP0```というパネルの隣にある```A```をクリックします（下図赤丸参照）．```Action```ウィンドウが開くので，```remove water```を
 
-<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_13.PNG" width="500px">
+<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_13.PNG" width="640px">　<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_2.PNG" width="300">
+
+⑤
 ### mopac2016のinputファイル（GalGN3D_fortest.mop）
 1行目の#はコメントなので実際は入力しない
 
