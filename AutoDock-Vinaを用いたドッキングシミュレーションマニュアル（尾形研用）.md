@@ -55,25 +55,36 @@ windowsタスクバーの検索窓に```pymol```と入力し，```PyMOL+Tcl-Tk G
 
 <img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_legacy_forGridBox.PNG" width="450px">
 
-
-②こんな感じの画面が出てきます
+こんな感じの画面が出てきます
 
 <img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_legacy_view.PNG" width="500px">
 
 
-③**リゾチーム（PDB ID: 4HP0）の読み込み**
+***
+
+②**リゾチーム（PDB ID: 4HP0）の読み込み**
 上の方にある入力窓（下図参照）に，``` fetch 4HP0 ``` と入力-> ```Enter``` 
 legacyバージョンのPyMOLはIDのアルファベットを大文字にしないと認識してくれないのでそこは注意してください．
 
 <img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_legacy_fetch.PNG" width="500px">
 
 
-④**水分子の除去**
-先ほどの操作でリゾチームの立体構造が下図のように表示されると思います．周りにある赤い点たちは水分子です．見た目にも邪魔なうえ，水分子があるとドッキングでエラーが起こるためにこれらを消去します．PyMOLウィンドウ内の右側，```4HP0```というパネルの隣にある```A```をクリックします（下図赤丸参照）．```Action```ウィンドウが開くので，```remove water```を
+***
 
-<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_13.PNG" width="640px">　<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_2.PNG" width="300">
+③**水分子の除去**
+先ほどの操作でリゾチームの立体構造が下図のように表示されると思います．これはリゾチームとキチンオリゴ糖誘導体との共結晶です．周りにある赤い点たちは水分子です．見た目にも邪魔なうえ，水分子があるとドッキングでエラーが起こるためにこれらを消去します．PyMOLウィンドウ内の右側，```4HP0```というパネルの隣にある```A```をクリックします（下図赤丸参照）．
+<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_13.PNG" width="640px">　
 
-⑤
+```Action```ウィンドウが開くので，```remove water```をクリックし，水分子を除去します．
+
+<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_2.PNG" width="300px">
+
+***
+
+**④Grid Boxの作成**
+
+<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_3.PNG" width="300px">
+
 ### mopac2016のinputファイル（GalGN3D_fortest.mop）
 1行目の#はコメントなので実際は入力しない
 
