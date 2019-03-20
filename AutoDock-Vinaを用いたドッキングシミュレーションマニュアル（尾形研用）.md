@@ -1,26 +1,37 @@
 # はじめに
 本マニュアルは，AutoDock Vinaというドッキングシミュレーションソフトを用いてタンパク質とリガンドのドッキングシミュレーションを行う方法について説明したものです．ちなみに，マニュアル本体は[https://github.com/Haruk-Kono/public_documents/wiki](https://github.com/Haruk-Kono/public_documents/wiki) にあります．もしかしたら更新するかもしれないので最新版はリンクを参照してもらえると幸いです．
-何か質問がありましたら，マニュアル監修者にメールください（kono.h.ab@m.titech.ac.jp）．　2019年3月某日　河野（マニュアル監修者　2016年度尾形研卒
+何か質問がありましたら，マニュアル監修者にメールください（kono.h.ab@m.titech.ac.jp）．　2019年3月某日　河野（マニュアル監修者　2016年度尾形研卒）
 
 # AutoDock Vinaとは
-- ファイル形式（pdbqtファイル）の説明（pdbファイルの説明も？）
+Scripps Research InstituteのTrottらによって開発されたフリーのドッキングシミュレーションソフトウェアで，Windows，Mac，Linuxに対応しています．ドッキングシミュレーションを行うためには，レセプターとリガンドそれぞれのの立体構造を記述した，**pdbqt**という形式のファイルが必要になります．pdbqtフォーマットは，タンパク質などの立体構造を表記するファイル形式であるPDBフォーマットををベースとした，AutodockおよびAutodock Vina専用のファイル形式であり，原子ごとの電荷，原子タイプ，そして自由回転が可能な分子及びその結合を表す"flexible molecule"についての情報が追加されています．また，ドッキング時の結合領域は，**Grid Box**と呼ばれる直方体によって指定されます．
 
-## 使用ソフト
-以下すべて尾形研のワークステーションに導入済ソフトウェアのため，インストール手順等は省略します．時間があったら，自分用の記録もかねて導入マニュアルを別途作成するかもしれないです．その際はこのマニュアルと同じ[https://github.com/Haruk-Kono/public_documents/wiki](https://github.com/Haruk-Kono/public_documents/wiki) に，本マニュアルとは別ページ扱いで載せます．
-- AutoDock Vina
-- AutoDockTools
-- PyMOL
-- MOPAC 2016
+# AutoDock Vinaによるドッキングシミュレーション
 
-## 必要なファイル等
+## ドッキングに必要なファイル等
 - レセプターのpdbqtファイル
 - リガンドのpdbqtファイル
 - Grid Boxの指定
 - ドッキング条件などの設定ファイル（configファイル）
 
-## ドッキングシミュレーション手順（リゾチームとGalGN3Dのドッキングシミュレーションを例に）
-今回は，尾形研で実際に行った，リゾチームとGalGN3Dとのドッキングシミュレーション（[A novel analytical procedure for assaying lysozyme activity using an end-blocked chitotetraose derivative as substrate](https://doi.org/10.1016/j.ab.2017.09.015)）を例にとって手順を説明していきます．そのため，ドッキングする対象化合物によってはここに書いてある手順じゃないことをする場合がありますがそこはご容赦願います．特にリガンドの作り方は，手に入るデータや構造次第でやり方が何通りもあるのですが，多分ある程度ドッキングに慣れてきたら自分で対処できるはず...です．
+## 使用ソフト
+以下すべて尾形研のワークステーションに導入済ソフトウェアのため，インストール手順等は省略します．時間があったら，自分用の記録もかねて導入マニュアルを別途作成するかもしれないです．その際はこのマニュアルと同じ[https://github.com/Haruk-Kono/public_documents/wiki](https://github.com/Haruk-Kono/public_documents/wiki) に，本マニュアルとは別ページ扱いで載せます．
+- AutoDock Vina（ドッキングシミュレーション実行ソフト）
+- AutoDockTools（レセプター，リガンドのpdbqtファイル等の作成用）
+- PyMOL（分子描画ソフト．今回はレセプターやリガンド構造の下準備，Grid Box設定および結果の確認等に使う）
+- PyMOL AutoDock/Vina Plugin（PyMOLに入れるAutoDock Vinaのプラグイン．Grid Box設定に使う）
+- Avogadro（リガンドの構造作成に使う）
+- MOPAC 2016（リガンド構造最適化用）
+- cygwin（シミュレーション用のプログラムを動かすために使う）
 
+## 具体的なドッキングシミュレーション手順（リゾチームとGalGN3Dのドッキングシミュレーションを例に）
+今回は，尾形研で実際に行った，リゾチームとGalGN3Dとのドッキングシミュレーション（[A novel analytical procedure for assaying lysozyme activity using an end-blocked chitotetraose derivative as substrate](https://doi.org/10.1016/j.ab.2017.09.015)）を例にとって手順を説明していきます．そのため，ドッキングする対象化合物によってはここに書いてある手順じゃないことをする場合がありますがそこはご容赦願います．特にリガンドの作り方は，手に入るデータや構造次第でやり方が何通りもあるのですが，多分ある程度ドッキングに慣れてきたら対処できるはず...です．　もし分からなかったら一番最初に書いたアドレスにメールください．
+
+### 前提条件（フォルダ構成など）
+尾形研のワークステーションでシミュレーションをする場合，下記の条件をすでに満たしているので気にしなくて大丈夫です．
+- Cドライブの直下に"vina"というフォルダが作成されている
+
+### Grid Boxの設定とレセプターのPDBファイル作成（PyMOL，PyMOL AutoDock/Vina Plugin を使用）
+Shiftキーを押しながら
 ### mopac2016のinputファイル（GalGN3D_fortest.mop）
 1行目の#はコメントなので実際は入力しない
 ``` python
@@ -183,3 +194,4 @@ num_modes=100
 energy_range=5
 
 ```
+
