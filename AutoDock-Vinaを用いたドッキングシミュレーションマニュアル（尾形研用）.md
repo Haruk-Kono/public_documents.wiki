@@ -88,7 +88,12 @@ PyMOL上側のウィンドウにて，```Plugin```→```AutoDock/Vina```とク�
 
 <img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_3.PNG" width="300px">
 
-プラグインのウィンドウ上部にある```Grid Settings```タブをクリックし，```Grid Definition```>```Parameters```の```Spacing```を**1**に設定します（**注: この時横にある矢印ボタンやスクロールバーを使って数値を変えようとするとエラーが出ます！今後変更していくほかのパラメータも含め，このプラグインで数値を変えるときは手入力でやってください**
+プラグインのウィンドウ上部にある```Grid Settings```タブをクリックし，```Grid Definition```>```Parameters```の```Spacing```を**1**に設定します．
+（**注: この時横にある矢印ボタンやスクロールバーを使って数値を変えようとするとエラーが出ます！今後変更していくほかのパラメータも含め，このプラグインで数値を変えるときは手入力でやってください）**
+
+設定後，右にある```Show Box```をクリックすると，PyMOL ViewerにGrid Boxが表示されます（下図1-4参照）．
+
+<img src="https://github.com/Haruk-Kono/public_documents/blob/master/dock_manual/pymol_regacy_prep_rec_4.PNG" width="600px">
 
 
 
